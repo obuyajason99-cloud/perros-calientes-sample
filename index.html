@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sample design for Perros Calientes</title>
+<meta name="claude:search" content="An unofficial one-page sample website for a hot dog cart caterer. It shows what the cart serves and a demonstration party booking form that sends nothing. Red, mustard and cream colors.">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f3ea;--ink:#221a17;--accent:#94301c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17110f;--ink:#f2eadf;--accent:#f09a78;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17110f;--ink:#f2eadf;--accent:#f09a78;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Figtree,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.lead,nav b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15;margin:0 0 .75rem}
+.note{margin:0;padding:.45rem 1rem;text-align:center;font-size:.8rem}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.25rem;padding:1rem;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem}
+nav b{width:100%;text-align:center;font-size:1.7rem;text-transform:none;letter-spacing:0;margin:0}
+.hero{min-height:32rem;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:2rem 1.25rem;color:#fff;background-size:cover;background-position:center}
+h1{font-size:clamp(2.6rem,11vw,4.5rem)}
+.btn{display:inline-block;border:1px solid currentColor;background:transparent;color:inherit;font:700 .75rem Figtree,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:.9rem 1.5rem}
+section{max-width:56rem;margin:auto;padding:3.5rem 1.25rem 0}
+h2{font-size:2.1rem;text-align:center}
+.lead{font-size:1.6rem;font-style:italic;text-align:center}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:1.5rem}
+.card{min-height:20rem;display:flex;flex-direction:column;justify-content:flex-end;padding:1.25rem;color:#fff;background-size:cover;background-position:center}
+.card h3{font-size:1.8rem;margin:0}
+.way{border-top:1px solid var(--accent);padding-top:.9rem}
+.way h3{color:var(--accent);font-size:1.5rem}
+label{display:block;margin-bottom:1rem}
+input,textarea{display:block;width:100%;padding:.6rem 0;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit}
+form{max-width:28rem;margin:auto}
+footer{margin-top:4rem;padding:2rem 1.25rem;text-align:center;border-top:1px solid var(--accent);font-size:.85rem}
+</style>
+</head>
+<body>
+<p class="note">Sample design only. Not the official website. Stock photos. The form sends nothing.</p>
+<nav><b>Perros Calientes</b><a href="#menu">Favorites</a><a href="#events">Events</a><a href="#book">Book</a></nav>
+<header class="hero" style="background-image:linear-gradient(#0002,#000c),url('images/hero-board.jpg')"><h1>Bring the cart to your party</h1><p>L.A. style hot dogs, cooked fresh for your guests.</p><a class="btn" href="#book">Request a date</a></header>
+<section><p class="lead">A sizzling grill, loaded toppings and something hot in every guest’s hand.</p></section>
+<section id="menu"><h2>Favorites we love</h2><div class="grid">
+<div class="card" style="background-image:linear-gradient(#0002,#000c),url('images/classic-grilled.jpg')"><h3>Classic grilled</h3><span>Hot off the grill with mustard.</span></div>
+<div class="card" style="background-image:linear-gradient(#0002,#000c),url('images/loaded.jpg')"><h3>Loaded</h3><span>Pile on the toppings.</span></div>
+<div class="card" style="background-image:linear-gradient(#0002,#000c),url('images/your-way.jpg')"><h3>Your way</h3><span>Every guest chooses.</span></div></div></section>
+<section id="events"><h2>What are you planning?</h2><div class="grid">
+<div class="way"><h3>Weddings</h3><p>Treat guests to a late-night snack after the dancing. The cart sets up at your venue and serves hot dogs fresh off the grill.</p></div>
+<div class="way"><h3>Parties</h3><p>For birthdays, graduations and backyard get-togethers. Enjoy your guests while we handle the grill.</p></div>
+<div class="way"><h3>Company events</h3><p>Feed your team at staff lunches, holiday parties and client events, with food cooked on site.</p></div></div></section>
+<section><div class="card" style="background-image:linear-gradient(#0002,#000c),url('images/why-book.jpg')"><h3>Why book the cart?</h3><span>Licensed and insured to serve at venues.</span></div></section>
+<section id="book"><h2>Find your date</h2><form id="f">
+<label>Your name<input autocomplete="name"></label>
+<label>Phone or email<input></label>
+<label>Event date<input type="date"></label>
+<label>Event location<input></label>
+<label>Number of guests<input type="number" min="1"></label>
+<button class="btn" type="submit">Send request</button><p id="msg" role="status"></p></form></section>
+<footer>Perros Calientes · Los Angeles area · Sample design</footer>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('msg').textContent='This is a sample, so nothing was sent. On the live site, your request would reach the business.'});
+</script>
+</body>
+</html>
